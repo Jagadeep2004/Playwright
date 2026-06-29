@@ -22,7 +22,7 @@ test('get sum', async ({ page }) => {
 
     //await page.waitForTimeout(5000);
 
-    await expect(page.locator("//p[@id='addmessage']")).toHaveText(sum.toString());
+    await expect(page.locator("//p[@id='addmessae']")).toHaveText(sum.toString());
 
 })
 

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import dotenv from 'dotenv'
 
-test('Environment Based Login Test', async ({ page }) => {
+test('Environment Based Login Test ', async ({ page }) => {
 
     const baseUrl = process.env.BASE_URL!;
 

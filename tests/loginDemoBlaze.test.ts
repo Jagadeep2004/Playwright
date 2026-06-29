@@ -1,8 +1,8 @@
-import{chromium,expect,test} from '@playwright/test'
+import { chromium, expect, test } from '@playwright/test';
 
-test("Login demoBLaze", async() =>{
+test("Login demoBLaze without skip", async () => {
     const browser = await chromium.launch({
-        headless:false
+        headless: false
     });
 
     const context = await browser.newContext();
@@ -11,24 +11,41 @@ test("Login demoBLaze", async() =>{
     await page.goto('https://www.demoblaze.com/#');
 
     await page.click("//a[@id='login2']");
-    await page.fill("//*[@id='loginusername']","admin");
-    await page.fill("//*[@id='loginpassword']","admin");
+    await page.fill("//*[@id='loginusername']", "admin");
+    await page.fill("//*[@id='loginpassword']", "admin");
     await page.click("//*[@id='logInModal']/div/div/div[3]/button[2]");
-    await expect(page.locator("//*[@id='nameofuser']")).toBeVisible();
 
-    const new_Page = await context.newPage();
-    await new_Page.goto("https://www.demoblaze.com/cart.html");
-    await new_Page.waitForTimeout(5000);
+    await expect.soft(page.locator("//*[@id='nameofuser']")).toBeVisible();
+    await expect.soft(page.getByRole("link", { name: "Log out" })).toHaveText("Log out");
 
+    const welcomeText = await page.locator("#nameofuser").textContent();
+    expect.soft(welcomeText).toBe("Welcome admin");
 
-    //New context
+    await browser.close();
+});
+test.skip("Login demoBLaze with skip", async () => {
+    test.skip(true,"It is under maintainence");
+    const browser = await chromium.launch({
+        headless: false
+    });
 
-    const new_context = await browser.newContext();
-    const page_new =await new_context.newPage();
+    
 
-    await page_new.goto("https://www.demoblaze.com/cart.html");
-    await new_Page.waitForTimeout(5000);
+    const context = await browser.newContext();
+    const page = await context.newPage();
 
+    await page.goto('https://www.demoblaze.com/#');
 
+    await page.click("//a[@id='login2']");
+    await page.fill("//*[@id='loginusername']", "admin");
+    await page.fill("//*[@id='loginpassword']", "admin");
+    await page.click("//*[@id='logInModal']/div/div/div[3]/button[2]");
 
-})
+    await expect.soft(page.locator("//*[@id='nameofuser']")).toBeVisible();
+    await expect.soft(page.getByRole("link", { name: "Log out" })).toHaveText("Log out");
+
+    const welcomeText = await page.locator("#nameofuser").textContent();
+    expect.soft(welcomeText).toBe("Welcome admin");
+
+    await browser.close();
+});
