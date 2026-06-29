@@ -1,6 +1,6 @@
 import { chromium, expect, test } from '@playwright/test';
 
-test.describe.only("group 1",()=>{
+test.describe("group 1",()=>{
 test("Login demoBLaze without skip", async () => {
     const browser = await chromium.launch({
         headless: false
@@ -48,7 +48,7 @@ test.skip("Login demoBLaze with skip", async () => {
 
     await browser.close();
 });
-test.only("only",async({page})=>{
+test("only",async({page})=>{
     console.log("only");
 })
 });
@@ -101,7 +101,7 @@ test.skip("Login demoBLaze with skip", async () => {
 
     await browser.close();
 });
-test.only("only",async({page})=>{
+test("only",async({page})=>{
     console.log("only");
 })
 });
